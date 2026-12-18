@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "components": "src/aether",
+  "styles": "src/aether/styles.css",
+  "skills": ".claude/skills",
+  "attribution": "Original Aether UI source; see src/aether/LICENSE"
+}

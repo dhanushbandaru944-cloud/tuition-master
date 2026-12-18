@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Local environment and runtime database
+backend/.env
+backend/*.db
+backend/*.db-*
+
+# Build output
+frontend/dist/
+
+# Local editor and OS files
+.DS_Store
+Thumbs.db

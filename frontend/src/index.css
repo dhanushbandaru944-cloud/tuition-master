@@ -1,0 +1,388 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+   Tuition Master — Retro Classic Tuition Classroom Design Tokens
+   ============================================================================ */
+:root {
+  --tm-board: #1E3329;
+  --tm-board-vignette: #16261F;
+  --tm-board-elevated: #233B30;
+  --tm-board-deep: #15251E;
+
+  --tm-wood-outer: #7C4D2B;
+  --tm-wood-inner: #5C361C;
+  --tm-wood-highlight: #9A643B;
+
+  --tm-brass: #D4AF37;
+  --tm-brass-hover: #E2C04B;
+  --tm-brass-ink: #16261F;
+
+  --tm-chalk: #F4F1E6;
+  --tm-chalk-muted: #B8C4B9;
+  --tm-chalk-dashed: rgba(244, 241, 230, 0.35);
+  --tm-chalk-faint: rgba(244, 241, 230, 0.14);
+
+  --tm-mint: #8FD19E;
+  --tm-terracotta: #E8985E;
+  --tm-crimson-chalk: #EB7B6B;
+  --tm-sky-chalk: #8DC6D9;
+
+  --tm-font-display: 'Patrick Hand', 'Comic Sans MS', cursive, sans-serif;
+  --tm-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Map Aether UI variables seamlessly into classroom chalkboard palette */
+  --ae-bg: var(--tm-board);
+  --ae-surface: var(--tm-board-elevated);
+  --ae-text: var(--tm-chalk);
+  --ae-muted: var(--tm-chalk-muted);
+  --ae-accent: var(--tm-brass);
+  --ae-accent-ink: var(--tm-brass-ink);
+  --ae-border: var(--tm-chalk-dashed);
+  --ae-control-border: var(--tm-chalk-dashed);
+  --ae-gradient: linear-gradient(120deg, #F4F1E6 0%, #D4AF37 100%);
+  --ae-radius: 0.75rem;
+  --ae-space: 1.25rem;
+  --ae-font: var(--tm-font-sans);
+}
+
+/* Optional Evening Slate (slightly deeper blackboard contrast mode) */
+.theme-evening {
+  --tm-board: #162820;
+  --tm-board-vignette: #0F1C16;
+  --tm-board-elevated: #1B3127;
+  --tm-board-deep: #101E18;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overscroll-behavior-y: contain;
+    background-color: var(--tm-board-vignette);
+  }
+  body {
+    font-family: var(--tm-font-sans);
+    background-color: var(--tm-board);
+    color: var(--tm-chalk);
+    overscroll-behavior-y: contain;
+    min-height: 100vh;
+  }
+}
+
+.font-chalk {
+  font-family: var(--tm-font-display);
+  letter-spacing: 0.02em;
+}
+
+.font-data {
+  font-family: var(--tm-font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   Chalkboard Canvas Background + SVG Grain + Erased Smudge Streaks
+   ============================================================================ */
+.chalkboard-bg {
+  position: relative;
+  background-color: var(--tm-board);
+  background-image:
+    radial-gradient(ellipse 85% 75% at 50% 42%, transparent 45%, var(--tm-board-vignette) 100%),
+    radial-gradient(ellipse 46% 24% at 18% 22%, rgba(244, 241, 230, 0.045), transparent 72%),
+    radial-gradient(ellipse 52% 22% at 82% 68%, rgba(244, 241, 230, 0.04), transparent 75%),
+    linear-gradient(12deg, transparent 42%, rgba(244, 241, 230, 0.025) 48%, transparent 55%),
+    linear-gradient(-8deg, transparent 60%, rgba(244, 241, 230, 0.02) 66%, transparent 72%);
+  background-attachment: fixed;
+}
+
+.chalkboard-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.065'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Parallax chalk smudge layer */
+.chalk-smudge-layer {
+  background-image:
+    radial-gradient(ellipse 38% 14% at 25% 18%, rgba(244, 241, 230, 0.055), transparent 70%),
+    radial-gradient(ellipse 32% 16% at 76% 45%, rgba(212, 175, 55, 0.035), transparent 72%),
+    radial-gradient(ellipse 44% 18% at 45% 84%, rgba(244, 241, 230, 0.045), transparent 75%);
+  will-change: transform;
+}
+
+/* ============================================================================
+   Warm Teak Wood Frames & Tray Chrome
+   ============================================================================ */
+.wood-frame {
+  border: 3px solid var(--tm-wood-outer);
+  box-shadow:
+    inset 0 2px 6px var(--tm-wood-inner),
+    inset 0 0 0 1px rgba(154, 100, 59, 0.45),
+    0 8px 22px rgba(10, 18, 14, 0.42);
+  background-color: var(--tm-board-elevated);
+}
+
+.wood-tray {
+  border-top: 4px solid var(--tm-wood-outer);
+  box-shadow:
+    inset 0 4px 10px var(--tm-wood-inner),
+    inset 0 1px 0 rgba(212, 175, 55, 0.25),
+    0 -6px 20px rgba(10, 18, 14, 0.55);
+  background: linear-gradient(180deg, #3C2414 0%, #2B190D 100%);
+}
+
+.wood-header-bar {
+  border-bottom: 4px solid var(--tm-wood-outer);
+  box-shadow:
+    inset 0 -3px 8px var(--tm-wood-inner),
+    0 4px 14px rgba(10, 18, 14, 0.45);
+  background: linear-gradient(180deg, #243A2F 0%, #1B2E25 100%);
+}
+
+.wood-sidebar {
+  border-right: 4px solid var(--tm-wood-outer);
+  box-shadow:
+    inset -4px 0 10px var(--tm-wood-inner),
+    4px 0 18px rgba(10, 18, 14, 0.45);
+  background: linear-gradient(180deg, #1B2E25 0%, #16261F 100%);
+}
+
+/* ============================================================================
+   Pinned Slate Cards, Chalk Dividers & Ruled Paper Motifs
+   ============================================================================ */
+.slate-card {
+  background-color: rgba(29, 50, 40, 0.9);
+  border: 1px dashed var(--tm-chalk-dashed);
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(11, 21, 16, 0.35);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, background-color 180ms ease;
+}
+
+.slate-card-interactive:hover {
+  border-color: rgba(212, 175, 55, 0.65);
+  transform: translateY(-2px);
+}
+
+.slate-card-interactive:active {
+  transform: scale(0.985);
+}
+
+.slate-stat-card {
+  position: relative;
+  background: linear-gradient(160deg, rgba(36, 61, 49, 0.96) 0%, rgba(24, 43, 34, 0.98) 100%);
+  border: 2px solid var(--tm-wood-outer);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 2px 5px var(--tm-wood-inner),
+    0 6px 18px rgba(10, 18, 14, 0.38);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+}
+
+.slate-stat-card::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed var(--tm-chalk-dashed);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.slate-stat-card:hover {
+  transform: translateY(-2px);
+}
+
+.slate-stat-card:active {
+  transform: scale(0.985);
+}
+
+.chalk-divider {
+  border-top: 1px dashed var(--tm-chalk-dashed);
+}
+
+.ruled-schedule-row {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 35px,
+    rgba(244, 241, 230, 0.06) 35px,
+    rgba(244, 241, 230, 0.06) 36px
+  );
+  border-left: 2px solid rgba(232, 152, 94, 0.45);
+}
+
+/* ============================================================================
+   Chalk Buttons & Inputs (Min 44px touch targets)
+   ============================================================================ */
+.btn-brass {
+  min-height: 44px;
+  background-color: var(--tm-brass);
+  color: var(--tm-brass-ink);
+  border: 1px solid #B69121;
+  border-radius: 8px;
+  font-weight: 700;
+  box-shadow: 0 3px 0 #8F7117, 0 6px 14px rgba(10, 18, 14, 0.35);
+  transition: transform 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.btn-brass:hover:not(:disabled) {
+  background-color: var(--tm-brass-hover);
+  transform: translateY(-1px);
+}
+
+.btn-brass:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #8F7117;
+}
+
+.btn-chalk-outline {
+  min-height: 44px;
+  background-color: rgba(244, 241, 230, 0.04);
+  color: var(--tm-chalk);
+  border: 1px dashed rgba(244, 241, 230, 0.5);
+  border-radius: 8px;
+  font-weight: 600;
+  transition: transform 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+
+.btn-chalk-outline:hover:not(:disabled) {
+  border-color: var(--tm-brass);
+  background-color: rgba(212, 175, 55, 0.12);
+}
+
+.btn-chalk-outline:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-mint {
+  min-height: 44px;
+  background-color: var(--tm-mint);
+  color: #12241A;
+  border: 1px solid #6BB57D;
+  border-radius: 8px;
+  font-weight: 700;
+  box-shadow: 0 3px 0 #4D8F5E;
+  transition: transform 140ms ease, filter 140ms ease;
+}
+
+.btn-mint:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.btn-mint:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.chalk-input {
+  min-height: 44px;
+  background-color: var(--tm-board-deep);
+  color: var(--tm-chalk);
+  border: 1px dashed var(--tm-chalk-dashed);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.chalk-input::placeholder {
+  color: rgba(184, 196, 185, 0.6);
+}
+
+.chalk-input:focus {
+  border-style: solid;
+  border-color: var(--tm-brass);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+}
+
+.chalk-input option {
+  background-color: #16261F;
+  color: #F4F1E6;
+}
+
+/* Glowing chalk underline for active tray tab */
+.chalk-tray-underline {
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.75);
+}
+
+/* ============================================================================
+   Springy Sketch-In Scroll Reveal
+   ============================================================================ */
+.chalk-reveal {
+  opacity: 0;
+  transform: translateY(16px) scale(0.985);
+  transition:
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 560ms cubic-bezier(0.34, 1.4, 0.64, 1);
+  will-change: opacity, transform;
+}
+
+.chalk-reveal.chalk-reveal-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@keyframes chalkDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.16;
+  }
+  50% {
+    transform: translate3d(12px, -18px, 0);
+    opacity: 0.36;
+  }
+}
+
+.ambient-chalk-mote {
+  animation: chalkDrift 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-chalk-mote {
+    animation: none;
+    opacity: 0.15;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  .chalkboard-bg {
+    background-attachment: scroll;
+  }
+  .chalk-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .slate-card,
+  .slate-stat-card,
+  .btn-brass,
+  .btn-chalk-outline,
+  .btn-mint {
+    transition: none;
+  }
+}
+
+/* ============================================================================
+   Print styles: print only the fee receipt cleanly on crisp white paper
+   ============================================================================ */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #printable-receipt,
+  #printable-receipt * {
+    visibility: visible !important;
+  }
+  #printable-receipt {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: 0 !important;
+    padding: 24px !important;
+    background: #ffffff !important;
+    color: #16261F !important;
+    box-shadow: none !important;
+    border: 2px solid #7C4D2B !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
