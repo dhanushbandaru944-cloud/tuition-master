@@ -2,11 +2,12 @@ import { useCallback, useEffect, useState } from 'react';
 import { AlertTriangle, Check, CheckCircle2, Clock, Save, XCircle } from 'lucide-react';
 import { api, formatMonthLabel, getCurrentMonth, getTodayDate } from '../lib/api';
 import ScrollReveal from '../components/ScrollReveal';
-import { ChalkUnderline } from '../components/ChalkMotifs';
 
 export default function AttendancePage({ navContext, showToast }) {
   const [batches, setBatches] = useState([]);
-  const [selectedBatchId, setSelectedBatchId] = useState(navContext?.batchId ? String(navContext.batchId) : '');
+  const [selectedBatchId, setSelectedBatchId] = useState(
+    navContext?.batchId ? String(navContext.batchId) : ''
+  );
   const [selectedDate, setSelectedDate] = useState(navContext?.date || getTodayDate());
   const [sheetRecords, setSheetRecords] = useState([]);
   const [loadingSheet, setLoadingSheet] = useState(false);
@@ -22,7 +23,8 @@ export default function AttendancePage({ navContext, showToast }) {
   useEffect(() => {
     if (navContext?.batchId) setSelectedBatchId(String(navContext.batchId));
     if (navContext?.date) setSelectedDate(navContext.date);
-    if (navContext?.showLowAttendance !== undefined) setLowOnly(Boolean(navContext.showLowAttendance));
+    if (navContext?.showLowAttendance !== undefined)
+      setLowOnly(Boolean(navContext.showLowAttendance));
   }, [navContext]);
 
   useEffect(() => {
@@ -132,27 +134,28 @@ export default function AttendancePage({ navContext, showToast }) {
 
   return (
     <div className="space-y-6">
-      <div className="border-b border-dashed border-[rgba(244,241,230,0.3)] pb-4">
-        <h2 className="font-chalk text-3xl text-[#F4F1E6]">Attendance Roll Call</h2>
-        <ChalkUnderline className="mt-1 h-2 w-40" />
-        <p className="mt-2 text-sm text-[#B8C4B9]">
-          Mark daily batch attendance with one tap and track monthly attendance percentages.
+      <div className="border-b border-[var(--tm-border)] pb-4">
+        <h2 className="font-display text-3xl font-bold text-[var(--tm-text)]">
+          Attendance Roll Call
+        </h2>
+        <p className="mt-1 text-sm text-[var(--tm-muted)]">
+          Mark daily batch attendance with one tap and monitor monthly attendance percentages.
         </p>
       </div>
 
       {/* Daily Attendance Marking Card */}
       <ScrollReveal>
-        <section className="slate-card p-5">
-          <div className="flex flex-col justify-between gap-4 border-b border-dashed border-[rgba(244,241,230,0.28)] pb-4 lg:flex-row lg:items-end">
+        <section className="saas-card p-5">
+          <div className="flex flex-col justify-between gap-4 border-b border-[var(--tm-border)] pb-4 lg:flex-row lg:items-end">
             <div className="flex flex-wrap items-end gap-4">
               <div>
-                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#B8C4B9]">
+                <label className="mb-1.5 block text-xs font-semibold text-[var(--tm-muted)]">
                   Select Batch
                 </label>
                 <select
                   value={selectedBatchId}
                   onChange={(e) => setSelectedBatchId(e.target.value)}
-                  className="chalk-input min-w-[220px] px-3.5 text-sm"
+                  className="saas-input min-w-[220px] px-3.5 text-sm"
                 >
                   {batches.map((b) => (
                     <option key={b.id} value={b.id}>
@@ -163,25 +166,25 @@ export default function AttendancePage({ navContext, showToast }) {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#B8C4B9]">
+                <label className="mb-1.5 block text-xs font-semibold text-[var(--tm-muted)]">
                   Class Date
                 </label>
                 <input
                   type="date"
                   value={selectedDate}
                   onChange={(e) => setSelectedDate(e.target.value)}
-                  className="chalk-input font-data px-3.5 text-sm"
+                  className="saas-input font-data px-3.5 text-sm"
                 />
               </div>
 
               <div className="font-data flex flex-wrap items-center gap-2 text-xs font-semibold">
-                <span className="rounded-full border border-[#8FD19E]/50 bg-[#8FD19E]/15 px-3 py-1 text-[#8FD19E]">
+                <span className="saas-badge-success rounded-full px-3 py-1">
                   Present: {statusCounts.present}
                 </span>
-                <span className="rounded-full border border-[#D4AF37]/50 bg-[#D4AF37]/15 px-3 py-1 text-[#D4AF37]">
+                <span className="saas-badge-warning rounded-full px-3 py-1">
                   Late: {statusCounts.late}
                 </span>
-                <span className="rounded-full border border-[#E8985E]/50 bg-[#E8985E]/15 px-3 py-1 text-[#E8985E]">
+                <span className="saas-badge-danger rounded-full px-3 py-1">
                   Absent: {statusCounts.absent}
                 </span>
               </div>
@@ -192,16 +195,16 @@ export default function AttendancePage({ navContext, showToast }) {
                 type="button"
                 onClick={markAllPresent}
                 disabled={sheetRecords.length === 0}
-                className="btn-chalk-outline inline-flex items-center gap-1.5 px-4 py-2 text-sm disabled:opacity-50"
+                className="btn-secondary inline-flex items-center gap-1.5 px-4 py-2 text-sm disabled:opacity-50"
               >
-                <Check className="h-4 w-4 text-[#8FD19E]" />
+                <Check className="h-4 w-4 text-[var(--tm-success)]" />
                 Mark All Present
               </button>
               <button
                 type="button"
                 onClick={handleSaveAttendance}
                 disabled={saving || sheetRecords.length === 0}
-                className="btn-brass inline-flex items-center gap-2 px-5 py-2 text-sm disabled:opacity-60"
+                className="btn-primary inline-flex items-center gap-2 px-5 py-2 text-sm disabled:opacity-60"
               >
                 <Save className="h-4 w-4" />
                 {saving ? 'Saving...' : 'Save Attendance'}
@@ -209,11 +212,34 @@ export default function AttendancePage({ navContext, showToast }) {
             </div>
           </div>
 
-          <div className="mt-4 divide-y divide-dashed divide-[rgba(244,241,230,0.2)]">
+          {sheetRecords.length > 0 && (
+            <div className="mt-4 flex items-center gap-3">
+              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--tm-divider)]">
+                <div
+                  className="h-full rounded-full bg-[var(--tm-accent)] transition-all duration-500"
+                  style={{
+                    width: `${Math.round(
+                      ((statusCounts.present + statusCounts.late) / sheetRecords.length) * 100
+                    )}%`,
+                  }}
+                />
+              </div>
+              <span className="font-data text-xs font-semibold text-[var(--tm-muted)]">
+                {Math.round(
+                  ((statusCounts.present + statusCounts.late) / sheetRecords.length) * 100
+                )}
+                % attending ({statusCounts.present + statusCounts.late}/{sheetRecords.length})
+              </span>
+            </div>
+          )}
+
+          <div className="mt-3 divide-y divide-[var(--tm-divider)]">
             {loadingSheet ? (
-              <p className="py-8 text-center text-sm text-[#B8C4B9]">Loading batch roster...</p>
+              <p className="py-8 text-center text-sm text-[var(--tm-muted)]">
+                Loading batch roster...
+              </p>
             ) : sheetRecords.length === 0 ? (
-              <p className="py-8 text-center text-sm text-[#B8C4B9]">
+              <p className="py-8 text-center text-sm text-[var(--tm-muted)]">
                 No active students enrolled in this batch.
               </p>
             ) : (
@@ -223,21 +249,21 @@ export default function AttendancePage({ navContext, showToast }) {
                   className="flex flex-col justify-between gap-3 py-3.5 sm:flex-row sm:items-center"
                 >
                   <div>
-                    <p className="font-semibold text-[#F4F1E6]">{r.name}</p>
-                    <p className="text-xs text-[#B8C4B9]">
+                    <p className="font-semibold text-[var(--tm-text)]">{r.name}</p>
+                    <p className="text-xs text-[var(--tm-muted)]">
                       {r.grade} • Parent: {r.parent_name}
                     </p>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <div className="inline-flex rounded-lg border border-dashed border-[rgba(244,241,230,0.3)] bg-[#15251E] p-1">
+                    <div className="inline-flex rounded-full border border-[var(--tm-border)] bg-[var(--tm-surface-subtle)] p-1">
                       <button
                         type="button"
                         onClick={() => updateStudentStatus(r.student_id, 'present')}
-                        className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-md px-3 text-xs font-bold transition ${
+                        className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition active:scale-95 ${
                           r.status === 'present'
-                            ? 'bg-[#8FD19E] text-[#14261B]'
-                            : 'text-[#B8C4B9] hover:text-[#F4F1E6]'
+                            ? 'bg-[#1a7f37] text-white'
+                            : 'text-[var(--tm-muted)] hover:text-[var(--tm-text)]'
                         }`}
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" />
@@ -246,10 +272,10 @@ export default function AttendancePage({ navContext, showToast }) {
                       <button
                         type="button"
                         onClick={() => updateStudentStatus(r.student_id, 'late')}
-                        className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-md px-3 text-xs font-bold transition ${
+                        className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition active:scale-95 ${
                           r.status === 'late'
-                            ? 'bg-[#D4AF37] text-[#16261F]'
-                            : 'text-[#B8C4B9] hover:text-[#F4F1E6]'
+                            ? 'bg-[#9a6700] text-white'
+                            : 'text-[var(--tm-muted)] hover:text-[var(--tm-text)]'
                         }`}
                       >
                         <Clock className="h-3.5 w-3.5" />
@@ -258,10 +284,10 @@ export default function AttendancePage({ navContext, showToast }) {
                       <button
                         type="button"
                         onClick={() => updateStudentStatus(r.student_id, 'absent')}
-                        className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-md px-3 text-xs font-bold transition ${
+                        className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition active:scale-95 ${
                           r.status === 'absent'
-                            ? 'bg-[#E8985E] text-[#1C140E]'
-                            : 'text-[#B8C4B9] hover:text-[#F4F1E6]'
+                            ? 'bg-[#cf222e] text-white'
+                            : 'text-[var(--tm-muted)] hover:text-[var(--tm-text)]'
                         }`}
                       >
                         <XCircle className="h-3.5 w-3.5" />
@@ -274,7 +300,7 @@ export default function AttendancePage({ navContext, showToast }) {
                       value={r.remarks || ''}
                       onChange={(e) => updateStudentRemarks(r.student_id, e.target.value)}
                       placeholder="Remarks (optional)"
-                      className="chalk-input w-44 px-3 text-xs"
+                      className="saas-input w-44 px-3 text-xs"
                     />
                   </div>
                 </div>
@@ -286,13 +312,13 @@ export default function AttendancePage({ navContext, showToast }) {
 
       {/* Monthly Attendance Summary */}
       <ScrollReveal delay={80}>
-        <section className="slate-card p-5">
-          <div className="mb-4 flex flex-col justify-between gap-4 border-b border-dashed border-[rgba(244,241,230,0.28)] pb-4 sm:flex-row sm:items-end">
+        <section className="saas-card p-5">
+          <div className="mb-4 flex flex-col justify-between gap-4 border-b border-[var(--tm-border)] pb-4 sm:flex-row sm:items-end">
             <div>
-              <h3 className="font-chalk text-2xl text-[#F4F1E6]">
+              <h3 className="font-display text-xl font-bold text-[var(--tm-text)]">
                 Monthly Register — {formatMonthLabel(reportMonth)}
               </h3>
-              <p className="text-xs text-[#B8C4B9]">
+              <p className="text-xs text-[var(--tm-muted)]">
                 View monthly percentages and filter students below the attendance threshold.
               </p>
             </div>
@@ -302,13 +328,13 @@ export default function AttendancePage({ navContext, showToast }) {
                 type="month"
                 value={reportMonth}
                 onChange={(e) => setReportMonth(e.target.value)}
-                className="chalk-input font-data px-3 text-sm"
+                className="saas-input font-data px-3 text-sm"
               />
 
               <select
                 value={reportBatchId}
                 onChange={(e) => setReportBatchId(e.target.value)}
-                className="chalk-input px-3 text-sm"
+                className="saas-input px-3 text-sm"
               >
                 <option value="all">All Batches</option>
                 {batches.map((b) => (
@@ -321,10 +347,10 @@ export default function AttendancePage({ navContext, showToast }) {
               <button
                 type="button"
                 onClick={() => setLowOnly((v) => !v)}
-                className={`inline-flex min-h-[44px] items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-bold transition ${
+                className={`inline-flex min-h-[42px] items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
                   lowOnly
-                    ? 'border-[#E8985E] bg-[#E8985E]/20 text-[#E8985E]'
-                    : 'border-dashed border-[rgba(244,241,230,0.3)] bg-[#15251E] text-[#B8C4B9] hover:text-[#F4F1E6]'
+                    ? 'saas-badge-warning'
+                    : 'border-[var(--tm-border)] bg-[var(--tm-surface-subtle)] text-[var(--tm-muted)] hover:text-[var(--tm-text)]'
                 }`}
               >
                 <AlertTriangle className="h-4 w-4" />
@@ -335,7 +361,7 @@ export default function AttendancePage({ navContext, showToast }) {
                 <select
                   value={threshold}
                   onChange={(e) => setThreshold(e.target.value)}
-                  className="chalk-input font-data border-[#E8985E] px-2.5 text-sm font-semibold text-[#E8985E]"
+                  className="saas-input font-data border-[var(--tm-warning-border)] px-2.5 text-sm font-semibold text-[var(--tm-warning)]"
                 >
                   <option value="60">&lt; 60%</option>
                   <option value="75">&lt; 75%</option>
@@ -347,7 +373,7 @@ export default function AttendancePage({ navContext, showToast }) {
 
           <div className="overflow-x-auto">
             <table className="font-data w-full text-left text-sm">
-              <thead className="border-b border-dashed border-[rgba(244,241,230,0.3)] bg-[#15251E]/90 text-xs font-semibold uppercase tracking-wider text-[#D4AF37]">
+              <thead className="border-b border-[var(--tm-border)] bg-[var(--tm-surface-subtle)] text-[11px] font-semibold uppercase tracking-wider text-[var(--tm-muted)]">
                 <tr>
                   <th className="px-4 py-3">Student</th>
                   <th className="px-4 py-3">Batch</th>
@@ -357,16 +383,16 @@ export default function AttendancePage({ navContext, showToast }) {
                   <th className="px-4 py-3">Attendance %</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-dashed divide-[rgba(244,241,230,0.18)]">
+              <tbody className="divide-y divide-[var(--tm-divider)]">
                 {loadingSummary ? (
                   <tr>
-                    <td colSpan={6} className="px-4 py-8 text-center text-[#B8C4B9]">
+                    <td colSpan={6} className="px-4 py-8 text-center text-[var(--tm-muted)]">
                       Calculating monthly attendance...
                     </td>
                   </tr>
                 ) : summaryRows.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-4 py-8 text-center text-[#B8C4B9]">
+                    <td colSpan={6} className="px-4 py-8 text-center text-[var(--tm-muted)]">
                       {lowOnly
                         ? `No students below ${threshold}% attendance for ${formatMonthLabel(reportMonth)}.`
                         : 'No attendance records found for this filter.'}
@@ -379,43 +405,43 @@ export default function AttendancePage({ navContext, showToast }) {
                     return (
                       <tr key={row.student_id}>
                         <td className="px-4 py-3">
-                          <p className="font-semibold text-[#F4F1E6]">{row.name}</p>
-                          <p className="text-xs text-[#B8C4B9]">
+                          <p className="font-semibold text-[var(--tm-text)]">{row.name}</p>
+                          <p className="text-xs text-[var(--tm-muted)]">
                             {row.grade} • {row.parent_phone}
                           </p>
                         </td>
-                        <td className="px-4 py-3 text-xs text-[#B8C4B9]">
+                        <td className="px-4 py-3 text-xs text-[var(--tm-muted)]">
                           {row.batch_name || 'Unassigned'}
                         </td>
-                        <td className="px-4 py-3 text-center font-semibold text-[#8FD19E]">
+                        <td className="px-4 py-3 text-center font-semibold text-[var(--tm-success)]">
                           {row.present_count}
                         </td>
-                        <td className="px-4 py-3 text-center font-semibold text-[#D4AF37]">
+                        <td className="px-4 py-3 text-center font-semibold text-[var(--tm-warning)]">
                           {row.late_count}
                         </td>
-                        <td className="px-4 py-3 text-center font-semibold text-[#E8985E]">
+                        <td className="px-4 py-3 text-center font-semibold text-[var(--tm-danger)]">
                           {row.absent_count}
                         </td>
                         <td className="px-4 py-3">
                           {pct === null ? (
-                            <span className="text-xs text-[#B8C4B9]">No classes logged</span>
+                            <span className="text-xs text-[var(--tm-faint)]">No classes logged</span>
                           ) : (
                             <div className="flex items-center gap-3">
-                              <div className="h-2 w-28 overflow-hidden rounded-full bg-[#15251E]">
+                              <div className="h-2 w-28 overflow-hidden rounded-full bg-[var(--tm-surface-elevated)]">
                                 <div
                                   className={`h-full rounded-full ${
                                     isLow
-                                      ? 'bg-[#E8985E]'
+                                      ? 'bg-[var(--tm-danger)]'
                                       : pct >= 90
-                                        ? 'bg-[#8FD19E]'
-                                        : 'bg-[#D4AF37]'
+                                        ? 'bg-[var(--tm-success)]'
+                                        : 'bg-[var(--tm-accent)]'
                                   }`}
                                   style={{ width: `${Math.min(100, pct)}%` }}
                                 />
                               </div>
                               <span
                                 className={`text-xs font-bold ${
-                                  isLow ? 'text-[#E8985E]' : 'text-[#F4F1E6]'
+                                  isLow ? 'text-[var(--tm-danger)]' : 'text-[var(--tm-text)]'
                                 }`}
                               >
                                 {pct}% ({row.present_count + row.late_count}/{row.total_classes})

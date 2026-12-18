@@ -95,14 +95,14 @@ export default function StudentFormModal({ isOpen, onClose, batches = [], initia
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         {error && (
-          <div className="rounded-lg border border-[#E8985E]/60 bg-[#E8985E]/15 px-4 py-3 text-xs font-medium text-[#E8985E]">
+          <div className="saas-badge-danger rounded-xl px-4 py-3 text-xs font-medium">
             {error}
           </div>
         )}
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#B8C4B9]">
+            <label className="mb-1.5 block text-xs font-semibold text-[var(--tm-muted)]">
               Student Name *
             </label>
             <input
@@ -111,12 +111,12 @@ export default function StudentFormModal({ isOpen, onClose, batches = [], initia
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               placeholder="e.g., Aarav Mehta"
-              className="chalk-input w-full px-3.5 text-sm"
+              className="saas-input w-full px-3.5 text-sm"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#B8C4B9]">
+            <label className="mb-1.5 block text-xs font-semibold text-[var(--tm-muted)]">
               Class / Grade *
             </label>
             <input
@@ -125,12 +125,12 @@ export default function StudentFormModal({ isOpen, onClose, batches = [], initia
               value={form.grade}
               onChange={(e) => setForm({ ...form, grade: e.target.value })}
               placeholder="e.g., Class 10"
-              className="chalk-input w-full px-3.5 text-sm"
+              className="saas-input w-full px-3.5 text-sm"
             />
           </div>
 
           <div className="sm:col-span-2">
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#B8C4B9]">
+            <label className="mb-1.5 block text-xs font-semibold text-[var(--tm-muted)]">
               School / College *
             </label>
             <input
@@ -139,12 +139,12 @@ export default function StudentFormModal({ isOpen, onClose, batches = [], initia
               value={form.school_college}
               onChange={(e) => setForm({ ...form, school_college: e.target.value })}
               placeholder="e.g., Delhi Public School"
-              className="chalk-input w-full px-3.5 text-sm"
+              className="saas-input w-full px-3.5 text-sm"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#B8C4B9]">
+            <label className="mb-1.5 block text-xs font-semibold text-[var(--tm-muted)]">
               Parent / Guardian Name *
             </label>
             <input
@@ -153,12 +153,12 @@ export default function StudentFormModal({ isOpen, onClose, batches = [], initia
               value={form.parent_name}
               onChange={(e) => setForm({ ...form, parent_name: e.target.value })}
               placeholder="e.g., Sanjay Mehta"
-              className="chalk-input w-full px-3.5 text-sm"
+              className="saas-input w-full px-3.5 text-sm"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#B8C4B9]">
+            <label className="mb-1.5 block text-xs font-semibold text-[var(--tm-muted)]">
               Parent Phone / WhatsApp *
             </label>
             <input
@@ -167,18 +167,18 @@ export default function StudentFormModal({ isOpen, onClose, batches = [], initia
               value={form.parent_phone}
               onChange={(e) => setForm({ ...form, parent_phone: e.target.value })}
               placeholder="e.g., +919820112233"
-              className="chalk-input font-data w-full px-3.5 text-sm"
+              className="saas-input font-data w-full px-3.5 text-sm"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#B8C4B9]">
+            <label className="mb-1.5 block text-xs font-semibold text-[var(--tm-muted)]">
               Batch / Subject
             </label>
             <select
               value={form.batch_id}
               onChange={(e) => handleBatchChange(e.target.value)}
-              className="chalk-input w-full px-3.5 text-sm"
+              className="saas-input w-full px-3.5 text-sm"
             >
               <option value="">Unassigned</option>
               {batches.map((b) => (
@@ -190,7 +190,7 @@ export default function StudentFormModal({ isOpen, onClose, batches = [], initia
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#B8C4B9]">
+            <label className="mb-1.5 block text-xs font-semibold text-[var(--tm-muted)]">
               Monthly Fee (₹) *
             </label>
             <input
@@ -200,12 +200,12 @@ export default function StudentFormModal({ isOpen, onClose, batches = [], initia
               value={form.monthly_fee}
               onChange={(e) => setForm({ ...form, monthly_fee: e.target.value })}
               placeholder="1500"
-              className="chalk-input font-data w-full px-3.5 text-sm"
+              className="saas-input font-data w-full px-3.5 text-sm"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#B8C4B9]">
+            <label className="mb-1.5 block text-xs font-semibold text-[var(--tm-muted)]">
               Joining Date *
             </label>
             <input
@@ -213,12 +213,12 @@ export default function StudentFormModal({ isOpen, onClose, batches = [], initia
               required
               value={form.joining_date}
               onChange={(e) => setForm({ ...form, joining_date: e.target.value })}
-              className="chalk-input font-data w-full px-3.5 text-sm"
+              className="saas-input font-data w-full px-3.5 text-sm"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#B8C4B9]">
+            <label className="mb-1.5 block text-xs font-semibold text-[var(--tm-muted)]">
               Notes (Optional)
             </label>
             <input
@@ -226,16 +226,16 @@ export default function StudentFormModal({ isOpen, onClose, batches = [], initia
               value={form.notes}
               onChange={(e) => setForm({ ...form, notes: e.target.value })}
               placeholder="Strengths, focus areas..."
-              className="chalk-input w-full px-3.5 text-sm"
+              className="saas-input w-full px-3.5 text-sm"
             />
           </div>
         </div>
 
         <div className="flex justify-end gap-3 pt-4">
-          <button type="button" onClick={onClose} className="btn-chalk-outline px-5 py-2.5 text-sm">
+          <button type="button" onClick={onClose} className="btn-secondary px-5 py-2.5 text-sm">
             Cancel
           </button>
-          <button type="submit" disabled={saving} className="btn-brass px-6 py-2.5 text-sm disabled:opacity-60">
+          <button type="submit" disabled={saving} className="btn-primary px-6 py-2.5 text-sm disabled:opacity-60">
             {saving ? 'Saving...' : initialStudent ? 'Update Student' : 'Add Student'}
           </button>
         </div>
