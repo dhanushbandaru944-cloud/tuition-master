@@ -90,19 +90,19 @@ export default function RecordPaymentModal({
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         {error && (
-          <div className="rounded-lg border border-[#E8985E]/60 bg-[#E8985E]/15 px-4 py-3 text-xs font-medium text-[#E8985E]">
+          <div className="saas-badge-danger rounded-xl px-4 py-3 text-xs font-medium">
             {error}
           </div>
         )}
 
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#B8C4B9]">
+          <label className="mb-1.5 block text-xs font-semibold text-[var(--tm-muted)]">
             Student *
           </label>
           {preselectedStudent ? (
-            <div className="rounded-lg border border-dashed border-[rgba(244,241,230,0.35)] bg-[#15251E] px-3.5 py-2.5 text-sm font-semibold">
+            <div className="saas-subcard px-3.5 py-2.5 text-sm font-semibold text-[var(--tm-text)]">
               {preselectedStudent.name}{' '}
-              <span className="font-data text-xs font-normal text-[#B8C4B9]">
+              <span className="font-data text-xs font-normal text-[var(--tm-muted)]">
                 ({preselectedStudent.batch_name || 'No Batch'} • Monthly Fee:{' '}
                 {formatCurrency(preselectedStudent.monthly_fee)})
               </span>
@@ -112,7 +112,7 @@ export default function RecordPaymentModal({
               required
               value={form.student_id}
               onChange={(e) => handleStudentSelect(e.target.value)}
-              className="chalk-input w-full px-3.5 text-sm"
+              className="saas-input w-full px-3.5 text-sm"
             >
               <option value="">Select Student</option>
               {students.map((s) => (
@@ -126,7 +126,7 @@ export default function RecordPaymentModal({
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#B8C4B9]">
+            <label className="mb-1.5 block text-xs font-semibold text-[var(--tm-muted)]">
               Billing Month *
             </label>
             <input
@@ -134,12 +134,12 @@ export default function RecordPaymentModal({
               required
               value={form.billing_month}
               onChange={(e) => setForm({ ...form, billing_month: e.target.value })}
-              className="chalk-input font-data w-full px-3.5 text-sm"
+              className="saas-input font-data w-full px-3.5 text-sm"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#B8C4B9]">
+            <label className="mb-1.5 block text-xs font-semibold text-[var(--tm-muted)]">
               Amount Paid (₹) *
             </label>
             <input
@@ -149,18 +149,18 @@ export default function RecordPaymentModal({
               required
               value={form.amount_paid}
               onChange={(e) => setForm({ ...form, amount_paid: e.target.value })}
-              className="chalk-input font-data w-full px-3.5 text-sm"
+              className="saas-input font-data w-full px-3.5 text-sm"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#B8C4B9]">
+            <label className="mb-1.5 block text-xs font-semibold text-[var(--tm-muted)]">
               Payment Mode *
             </label>
             <select
               value={form.payment_mode}
               onChange={(e) => setForm({ ...form, payment_mode: e.target.value })}
-              className="chalk-input w-full px-3.5 text-sm"
+              className="saas-input w-full px-3.5 text-sm"
             >
               <option value="UPI">UPI</option>
               <option value="Cash">Cash</option>
@@ -169,7 +169,7 @@ export default function RecordPaymentModal({
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#B8C4B9]">
+            <label className="mb-1.5 block text-xs font-semibold text-[var(--tm-muted)]">
               Payment Date *
             </label>
             <input
@@ -177,13 +177,13 @@ export default function RecordPaymentModal({
               required
               value={form.payment_date}
               onChange={(e) => setForm({ ...form, payment_date: e.target.value })}
-              className="chalk-input font-data w-full px-3.5 text-sm"
+              className="saas-input font-data w-full px-3.5 text-sm"
             />
           </div>
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#B8C4B9]">
+          <label className="mb-1.5 block text-xs font-semibold text-[var(--tm-muted)]">
             Notes / Reference (Optional)
           </label>
           <input
@@ -191,15 +191,15 @@ export default function RecordPaymentModal({
             value={form.notes}
             onChange={(e) => setForm({ ...form, notes: e.target.value })}
             placeholder="e.g., GPay Ref #4812"
-            className="chalk-input w-full px-3.5 text-sm"
+            className="saas-input w-full px-3.5 text-sm"
           />
         </div>
 
         <div className="flex justify-end gap-3 pt-4">
-          <button type="button" onClick={onClose} className="btn-chalk-outline px-5 py-2.5 text-sm">
+          <button type="button" onClick={onClose} className="btn-secondary px-5 py-2.5 text-sm">
             Cancel
           </button>
-          <button type="submit" disabled={saving} className="btn-mint px-6 py-2.5 text-sm disabled:opacity-60">
+          <button type="submit" disabled={saving} className="btn-success px-6 py-2.5 text-sm disabled:opacity-60">
             {saving ? 'Recording...' : 'Record & Generate Receipt'}
           </button>
         </div>

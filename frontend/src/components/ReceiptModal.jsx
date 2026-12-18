@@ -1,8 +1,40 @@
+import { useRef } from 'react';
 import { Download, GraduationCap, Printer } from 'lucide-react';
+import { gsap } from 'gsap';
+import { useGSAP } from '@gsap/react';
 import Modal from './Modal';
 import { formatCurrency, formatMonthLabel } from '../lib/api';
 
+gsap.registerPlugin(useGSAP);
+
 export default function ReceiptModal({ receipt, onClose }) {
+  const paperRef = useRef(null);
+
+  useGSAP(
+    () => {
+      if (!receipt || !paperRef.current) return;
+      const mm = gsap.matchMedia();
+
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.fromTo(
+          paperRef.current,
+          { y: -12, opacity: 0.4, scaleY: 0.96, transformOrigin: 'top center' },
+          {
+            y: 0,
+            opacity: 1,
+            scaleY: 1,
+            duration: 0.42,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+      });
+
+      return () => mm.revert();
+    },
+    { scope: paperRef, dependencies: [receipt?.receipt_number] }
+  );
+
   if (!receipt) return null;
 
   const handleDownload = () => {
@@ -46,109 +78,123 @@ export default function ReceiptModal({ receipt, onClose }) {
   return (
     <Modal isOpen={Boolean(receipt)} onClose={onClose} title="Official Fee Receipt" maxWidth="max-w-xl">
       <div
+        ref={paperRef}
         id="printable-receipt"
-        className="rounded-lg border-2 border-[#7C4D2B] bg-[#FAF6EC] p-6 text-[#1E3329]"
+        className="apple-product-shadow overflow-hidden rounded-[18px] border border-[#e0e0e0] bg-[#ffffff] text-[#1d1d1f]"
       >
-        <div className="mb-4 h-1.5 w-full rounded-full bg-[#7C4D2B]" />
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-dashed border-[#7C4D2B]/40 pb-5">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-lg border-2 border-[#7C4D2B] bg-[#1E3329] text-[#D4AF37]">
-              <GraduationCap className="h-6 w-6" />
+        <div className="p-6">
+          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#f0f0f0] pb-5">
+            <div className="flex items-center gap-3">
+              <div className="flex h-11 w-11 items-center justify-center rounded-[11px] bg-[#1d1d1f] text-white">
+                <GraduationCap className="h-6 w-6" />
+              </div>
+              <div>
+                <h4 className="font-display text-xl font-semibold leading-none text-[#1d1d1f]">
+                  TuitionMaster Academy
+                </h4>
+                <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#7a7a7a]">
+                  Official Fee Receipt
+                </p>
+              </div>
             </div>
-            <div>
-              <h4 className="font-chalk text-2xl leading-none text-[#1E3329]">
-                Tuition Master Academy
-              </h4>
-              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#5C361C]">
-                Official Fee Receipt
+            <div className="text-right">
+              <span
+                className={`receipt-stamp text-xs ${
+                  receipt.fee_status === 'Paid'
+                    ? 'border-[#1a7f37] text-[#1a7f37]'
+                    : 'border-[#0066cc] text-[#0066cc]'
+                }`}
+              >
+                {receipt.fee_status}
+              </span>
+              <p className="font-mono-code mt-2 text-xs font-semibold text-[#333333]">
+                {receipt.receipt_number}
               </p>
             </div>
           </div>
-          <div className="text-right">
-            <span
-              className={`inline-flex rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${
-                receipt.fee_status === 'Paid'
-                  ? 'bg-[#1E3329] text-[#8FD19E]'
-                  : 'bg-[#7C4D2B] text-[#FAF6EC]'
-              }`}
-            >
-              {receipt.fee_status}
-            </span>
-            <p className="font-data mt-1.5 font-mono text-sm font-bold text-[#1E3329]">
-              {receipt.receipt_number}
-            </p>
-          </div>
-        </div>
 
-        <div className="font-data mt-5 grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#7C4D2B]">Student</p>
-            <p className="mt-0.5 font-bold">{receipt.student_name}</p>
-            <p className="text-xs text-[#4A5A51]">
-              {receipt.grade} • {receipt.school_college}
-            </p>
+          <div className="font-data mt-5 grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7a7a7a]">
+                Student
+              </p>
+              <p className="mt-0.5 font-semibold text-[#1d1d1f]">{receipt.student_name}</p>
+              <p className="text-xs text-[#7a7a7a]">
+                {receipt.grade} • {receipt.school_college}
+              </p>
+            </div>
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7a7a7a]">
+                Parent / Guardian
+              </p>
+              <p className="mt-0.5 font-semibold text-[#1d1d1f]">{receipt.parent_name}</p>
+              <p className="text-xs text-[#7a7a7a]">{receipt.parent_phone}</p>
+            </div>
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7a7a7a]">
+                Batch
+              </p>
+              <p className="mt-0.5 font-normal text-[#333333]">
+                {receipt.batch_name || 'Unassigned'}
+              </p>
+            </div>
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7a7a7a]">
+                Billing Month
+              </p>
+              <p className="mt-0.5 font-normal text-[#333333]">
+                {formatMonthLabel(receipt.billing_month)}
+              </p>
+            </div>
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7a7a7a]">
+                Payment Date
+              </p>
+              <p className="mt-0.5 font-normal text-[#333333]">{receipt.payment_date}</p>
+            </div>
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7a7a7a]">
+                Payment Mode
+              </p>
+              <p className="mt-0.5 font-normal text-[#333333]">{receipt.payment_mode}</p>
+            </div>
           </div>
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#7C4D2B]">
-              Parent / Guardian
-            </p>
-            <p className="mt-0.5 font-bold">{receipt.parent_name}</p>
-            <p className="text-xs text-[#4A5A51]">{receipt.parent_phone}</p>
-          </div>
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#7C4D2B]">Batch</p>
-            <p className="mt-0.5 font-medium">{receipt.batch_name || 'Unassigned'}</p>
-          </div>
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#7C4D2B]">
-              Billing Month
-            </p>
-            <p className="mt-0.5 font-medium">{formatMonthLabel(receipt.billing_month)}</p>
-          </div>
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#7C4D2B]">
-              Payment Date
-            </p>
-            <p className="mt-0.5 font-medium">{receipt.payment_date}</p>
-          </div>
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#7C4D2B]">
-              Payment Mode
-            </p>
-            <p className="mt-0.5 font-medium">{receipt.payment_mode}</p>
-          </div>
-        </div>
 
-        <div className="font-data mt-6 rounded-lg border border-dashed border-[#7C4D2B]/45 bg-[#F2ECDC] p-4">
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-[#4A5A51]">Monthly Fee</span>
-            <span className="font-semibold">{formatCurrency(receipt.monthly_fee)}</span>
+          <div className="font-data mt-6 rounded-[11px] border border-[#e0e0e0] bg-[#f5f5f7] p-4">
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-[#7a7a7a]">Monthly Fee</span>
+              <span className="font-semibold text-[#1d1d1f]">
+                {formatCurrency(receipt.monthly_fee)}
+              </span>
+            </div>
+            <div className="mt-2 flex items-center justify-between text-base font-semibold text-[#1d1d1f]">
+              <span>Amount Received (This Receipt)</span>
+              <span className="text-[#0066cc]">{formatCurrency(receipt.amount_paid)}</span>
+            </div>
+            <div className="mt-2.5 flex items-center justify-between border-t border-[#e0e0e0] pt-2.5 text-sm">
+              <span className="text-[#7a7a7a]">Total Paid for Month</span>
+              <span className="font-semibold text-[#1d1d1f]">
+                {formatCurrency(receipt.total_paid_for_month)}
+              </span>
+            </div>
+            <div className="mt-1 flex items-center justify-between text-sm">
+              <span className="text-[#7a7a7a]">Remaining Balance</span>
+              <span className="font-semibold text-[#1d1d1f]">
+                {formatCurrency(receipt.balance_remaining)}
+              </span>
+            </div>
           </div>
-          <div className="mt-2 flex items-center justify-between text-base font-bold text-[#1E3329]">
-            <span>Amount Received (This Receipt)</span>
-            <span>{formatCurrency(receipt.amount_paid)}</span>
-          </div>
-          <div className="mt-2 flex items-center justify-between border-t border-dashed border-[#7C4D2B]/35 pt-2 text-sm">
-            <span className="text-[#4A5A51]">Total Paid for Month</span>
-            <span className="font-semibold">{formatCurrency(receipt.total_paid_for_month)}</span>
-          </div>
-          <div className="mt-1 flex items-center justify-between text-sm">
-            <span className="text-[#4A5A51]">Remaining Balance</span>
-            <span className="font-bold text-[#7C4D2B]">
-              {formatCurrency(receipt.balance_remaining)}
-            </span>
-          </div>
-        </div>
 
-        {receipt.notes && (
-          <p className="mt-4 text-xs text-[#4A5A51]">
-            <span className="font-bold text-[#1E3329]">Notes:</span> {receipt.notes}
-          </p>
-        )}
+          {receipt.notes && (
+            <p className="mt-4 text-xs text-[#7a7a7a]">
+              <span className="font-semibold text-[#1d1d1f]">Notes:</span> {receipt.notes}
+            </p>
+          )}
 
-        <div className="mt-6 flex items-center justify-between border-t border-dashed border-[#7C4D2B]/35 pt-4 text-xs text-[#5C361C]">
-          <span>Generated by Tuition Master</span>
-          <span>Authorized Tutor Signature</span>
+          <div className="mt-6 flex items-center justify-between border-t border-[#f0f0f0] pt-4 text-xs text-[#7a7a7a]">
+            <span>TuitionMaster Academy</span>
+            <span>Authorized Tutor Signature</span>
+          </div>
         </div>
       </div>
 
@@ -156,7 +202,7 @@ export default function ReceiptModal({ receipt, onClose }) {
         <button
           type="button"
           onClick={handleDownload}
-          className="btn-chalk-outline inline-flex items-center gap-2 px-5 py-2.5 text-sm"
+          className="btn-secondary inline-flex items-center gap-2 text-sm"
         >
           <Download className="h-4 w-4" />
           Download Receipt
@@ -164,7 +210,7 @@ export default function ReceiptModal({ receipt, onClose }) {
         <button
           type="button"
           onClick={() => window.print()}
-          className="btn-brass inline-flex items-center gap-2 px-5 py-2.5 text-sm"
+          className="btn-primary inline-flex items-center gap-2 text-sm"
         >
           <Printer className="h-4 w-4" />
           Print / Save PDF

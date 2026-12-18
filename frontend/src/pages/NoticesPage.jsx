@@ -12,20 +12,20 @@ import {
 import { api } from '../lib/api';
 import Modal from '../components/Modal';
 import ScrollReveal from '../components/ScrollReveal';
-import { ChalkUnderline } from '../components/ChalkMotifs';
+import SlateSpotlight from '../components/SlateSpotlight';
 
 const CATEGORY_META = {
   Announcement: {
     icon: Megaphone,
-    badge: 'border border-[#D4AF37]/50 bg-[#D4AF37]/15 text-[#D4AF37]',
+    badge: 'saas-badge-accent',
   },
   Homework: {
     icon: FileText,
-    badge: 'border border-[#E8985E]/50 bg-[#E8985E]/15 text-[#E8985E]',
+    badge: 'saas-badge-warning',
   },
   'Study Material': {
     icon: BookOpen,
-    badge: 'border border-[#8FD19E]/50 bg-[#8FD19E]/15 text-[#8FD19E]',
+    badge: 'saas-badge-success',
   },
 };
 
@@ -130,19 +130,20 @@ export default function NoticesPage({ showToast }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 border-b border-dashed border-[rgba(244,241,230,0.3)] pb-4 sm:flex-row sm:items-end">
+      <div className="flex flex-col justify-between gap-4 border-b border-[var(--tm-border)] pb-4 sm:flex-row sm:items-end">
         <div>
-          <h2 className="font-chalk text-3xl text-[#F4F1E6]">Study Materials &amp; Notices</h2>
-          <ChalkUnderline className="mt-1 h-2 w-40" />
-          <p className="mt-2 text-sm text-[#B8C4B9]">
-            Pin batch announcements, homework assignments, and links to notes or PDFs.
+          <h2 className="font-display text-3xl font-bold text-[var(--tm-text)]">
+            Study Materials &amp; Notices
+          </h2>
+          <p className="mt-1 text-sm text-[var(--tm-muted)]">
+            Publish batch announcements, homework assignments, and resource PDF links.
           </p>
         </div>
 
         <button
           type="button"
           onClick={() => openModal(null)}
-          className="btn-brass inline-flex items-center gap-2 px-5 py-2.5 text-sm"
+          className="btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-sm"
         >
           <Plus className="h-4 w-4" />
           Post Notice / Material
@@ -151,11 +152,11 @@ export default function NoticesPage({ showToast }) {
 
       {/* Filters */}
       <ScrollReveal>
-        <div className="slate-card flex flex-wrap items-center gap-3 p-4">
+        <div className="saas-card flex flex-wrap items-center gap-3 p-4">
           <select
             value={batchFilter}
             onChange={(e) => setBatchFilter(e.target.value)}
-            className="chalk-input px-3 text-sm"
+            className="saas-input px-3 text-sm"
           >
             <option value="all">All Batches</option>
             {batches.map((b) => (
@@ -171,10 +172,10 @@ export default function NoticesPage({ showToast }) {
                 key={cat}
                 type="button"
                 onClick={() => setCategoryFilter(cat)}
-                className={`min-h-[44px] rounded-lg px-3.5 py-2 text-xs font-bold transition ${
+                className={`min-h-[40px] rounded-full px-4 py-1.5 text-xs font-semibold transition active:scale-95 ${
                   categoryFilter === cat
-                    ? 'bg-[#D4AF37] text-[#16261F]'
-                    : 'border border-dashed border-[rgba(244,241,230,0.3)] bg-[#15251E] text-[#B8C4B9] hover:text-[#F4F1E6]'
+                    ? 'bg-[#0066cc] text-white'
+                    : 'border border-[var(--tm-border)] bg-[var(--tm-surface)] text-[var(--tm-muted)] hover:text-[var(--tm-text)]'
                 }`}
               >
                 {cat === 'all' ? 'All Categories' : cat}
@@ -186,9 +187,9 @@ export default function NoticesPage({ showToast }) {
 
       {/* Notices Grid */}
       {loading ? (
-        <p className="py-12 text-center text-sm text-[#B8C4B9]">Loading notices...</p>
+        <p className="py-12 text-center text-sm text-[var(--tm-muted)]">Loading notices...</p>
       ) : notices.length === 0 ? (
-        <div className="slate-card p-12 text-center text-sm text-[#B8C4B9]">
+        <div className="saas-card p-12 text-center text-sm text-[var(--tm-muted)]">
           No notices or study materials match your filter.
         </div>
       ) : (
@@ -198,20 +199,21 @@ export default function NoticesPage({ showToast }) {
               const meta = CATEGORY_META[n.category] || CATEGORY_META.Announcement;
               const Icon = meta.icon;
               return (
-                <article
+                <SlateSpotlight
+                  as="article"
                   key={n.id}
-                  className="slate-card slate-card-interactive flex flex-col justify-between p-5"
+                  className="saas-card saas-card-interactive flex flex-col justify-between p-5"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex flex-wrap items-center gap-2">
                         <span
-                          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold ${meta.badge}`}
+                          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${meta.badge}`}
                         >
                           <Icon className="h-3.5 w-3.5" />
                           {n.category}
                         </span>
-                        <span className="rounded-md border border-dashed border-[rgba(244,241,230,0.28)] bg-[#15251E] px-2.5 py-1 text-xs font-medium text-[#B8C4B9]">
+                        <span className="rounded-md border border-[var(--tm-border)] bg-[var(--tm-surface-subtle)] px-2.5 py-0.5 text-xs font-medium text-[var(--tm-muted)]">
                           {n.batch_name}
                         </span>
                       </div>
@@ -220,7 +222,7 @@ export default function NoticesPage({ showToast }) {
                         <button
                           type="button"
                           onClick={() => openModal(n)}
-                          className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[#B8C4B9] hover:text-[#D4AF37]"
+                          className="flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg text-[var(--tm-muted)] hover:bg-[var(--tm-surface-elevated)] hover:text-[var(--tm-accent)]"
                           title="Edit"
                         >
                           <Edit3 className="h-4 w-4" />
@@ -228,7 +230,7 @@ export default function NoticesPage({ showToast }) {
                         <button
                           type="button"
                           onClick={() => handleDelete(n)}
-                          className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[#B8C4B9] hover:text-[#E8985E]"
+                          className="flex min-h-[38px] min-w-[38px] items-center justify-center rounded-lg text-[var(--tm-muted)] hover:bg-[var(--tm-surface-elevated)] hover:text-[var(--tm-danger)]"
                           title="Delete"
                         >
                           <Trash2 className="h-4 w-4" />
@@ -236,16 +238,18 @@ export default function NoticesPage({ showToast }) {
                       </div>
                     </div>
 
-                    <h3 className="font-chalk mt-3 text-2xl text-[#F4F1E6]">{n.title}</h3>
-                    <p className="mt-1.5 whitespace-pre-line text-sm text-[#B8C4B9]">
+                    <h3 className="font-display mt-3.5 text-xl font-bold text-[var(--tm-text)]">
+                      {n.title}
+                    </h3>
+                    <p className="mt-1.5 whitespace-pre-line text-sm text-[var(--tm-muted)]">
                       {n.content}
                     </p>
                   </div>
 
-                  <div className="chalk-divider font-data mt-4 flex flex-wrap items-center justify-between gap-3 pt-3 text-xs">
-                    <div className="flex items-center gap-3 text-[#B8C4B9]">
+                  <div className="saas-divider font-data mt-4 flex flex-wrap items-center justify-between gap-3 pt-3 text-xs">
+                    <div className="flex items-center gap-3 text-[var(--tm-muted)]">
                       {n.due_date && (
-                        <span className="inline-flex items-center gap-1 font-semibold text-[#E8985E]">
+                        <span className="inline-flex items-center gap-1 font-semibold text-[var(--tm-warning)]">
                           <Calendar className="h-3.5 w-3.5" />
                           Due: {n.due_date}
                         </span>
@@ -258,13 +262,13 @@ export default function NoticesPage({ showToast }) {
                         href={n.resource_url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex min-h-[36px] items-center gap-1 font-semibold text-[#D4AF37] hover:underline"
+                        className="inline-flex min-h-[34px] items-center gap-1 font-semibold text-[var(--tm-accent)] hover:underline"
                       >
                         Open Resource <ExternalLink className="h-3.5 w-3.5" />
                       </a>
                     )}
                   </div>
-                </article>
+                </SlateSpotlight>
               );
             })}
           </div>
@@ -279,7 +283,7 @@ export default function NoticesPage({ showToast }) {
       >
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#B8C4B9]">
+            <label className="mb-1.5 block text-xs font-semibold text-[var(--tm-muted)]">
               Title *
             </label>
             <input
@@ -288,19 +292,19 @@ export default function NoticesPage({ showToast }) {
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
               placeholder="e.g., Chapter 5 Practice Worksheet PDF"
-              className="chalk-input w-full px-3.5 text-sm"
+              className="saas-input w-full px-3.5 text-sm"
             />
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#B8C4B9]">
+              <label className="mb-1.5 block text-xs font-semibold text-[var(--tm-muted)]">
                 Category *
               </label>
               <select
                 value={form.category}
                 onChange={(e) => setForm({ ...form, category: e.target.value })}
-                className="chalk-input w-full px-3.5 text-sm"
+                className="saas-input w-full px-3.5 text-sm"
               >
                 <option value="Study Material">Study Material</option>
                 <option value="Homework">Homework</option>
@@ -309,13 +313,13 @@ export default function NoticesPage({ showToast }) {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#B8C4B9]">
+              <label className="mb-1.5 block text-xs font-semibold text-[var(--tm-muted)]">
                 Target Batch
               </label>
               <select
                 value={form.batch_id}
                 onChange={(e) => setForm({ ...form, batch_id: e.target.value })}
-                className="chalk-input w-full px-3.5 text-sm"
+                className="saas-input w-full px-3.5 text-sm"
               >
                 <option value="">All Batches</option>
                 {batches.map((b) => (
@@ -328,7 +332,7 @@ export default function NoticesPage({ showToast }) {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#B8C4B9]">
+            <label className="mb-1.5 block text-xs font-semibold text-[var(--tm-muted)]">
               Instructions / Details *
             </label>
             <textarea
@@ -337,13 +341,13 @@ export default function NoticesPage({ showToast }) {
               value={form.content}
               onChange={(e) => setForm({ ...form, content: e.target.value })}
               placeholder="Write instructions, topics covered, or notice details..."
-              className="chalk-input w-full p-3.5 text-sm"
+              className="saas-input w-full p-3.5 text-sm"
             />
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#B8C4B9]">
+              <label className="mb-1.5 block text-xs font-semibold text-[var(--tm-muted)]">
                 Notes / PDF URL (Optional)
               </label>
               <input
@@ -351,19 +355,19 @@ export default function NoticesPage({ showToast }) {
                 value={form.resource_url}
                 onChange={(e) => setForm({ ...form, resource_url: e.target.value })}
                 placeholder="https://drive.google.com/..."
-                className="chalk-input font-data w-full px-3.5 text-sm"
+                className="saas-input font-data w-full px-3.5 text-sm"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#B8C4B9]">
+              <label className="mb-1.5 block text-xs font-semibold text-[var(--tm-muted)]">
                 Due / Event Date (Optional)
               </label>
               <input
                 type="date"
                 value={form.due_date}
                 onChange={(e) => setForm({ ...form, due_date: e.target.value })}
-                className="chalk-input font-data w-full px-3.5 text-sm"
+                className="saas-input font-data w-full px-3.5 text-sm"
               />
             </div>
           </div>
@@ -372,14 +376,14 @@ export default function NoticesPage({ showToast }) {
             <button
               type="button"
               onClick={() => setModalOpen(false)}
-              className="btn-chalk-outline px-5 py-2.5 text-sm"
+              className="btn-secondary px-5 py-2.5 text-sm"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="btn-brass px-6 py-2.5 text-sm disabled:opacity-60"
+              className="btn-primary px-6 py-2.5 text-sm disabled:opacity-60"
             >
               {saving ? 'Saving...' : editingNotice ? 'Update' : 'Publish'}
             </button>

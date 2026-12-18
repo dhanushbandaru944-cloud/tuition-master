@@ -23,7 +23,7 @@ export default function ScrollReveal({ children, delay = 0, className = '' }) {
           }
         }
       },
-      { threshold: 0.06, rootMargin: '0px 0px -20px 0px' }
+      { threshold: 0.04, rootMargin: '0px 0px -16px 0px' }
     );
 
     observer.observe(node);
@@ -34,7 +34,7 @@ export default function ScrollReveal({ children, delay = 0, className = '' }) {
     <div
       ref={ref}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
-      className={`chalk-reveal ${visible ? 'chalk-reveal-visible' : ''} ${className}`}
+      className={`saas-reveal ${visible ? 'saas-reveal-visible' : ''} ${className}`}
     >
       {children}
     </div>
