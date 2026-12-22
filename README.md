@@ -1,5 +1,5 @@
 # Tuition Master — Full-Stack Tuition Management System
-
+**Built by:** Dhanush Bandaru ([@dhanushbandaru944-cloud](https://github.com/dhanushbandaru944-cloud))
 A full-stack web application for independent tutors and coaching centers to manage students, batches, daily attendance, monthly fees & receipts, test scores with class rankings, and study materials/notices.
 
 ## Tech Stack
